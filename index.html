@@ -1,0 +1,1922 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OP JEWELLERS — Per-Unit Jewellery Store</title>
+  <style>
+    :root {
+      --bg: #fbf8f3;
+      --surface: #ffffff;
+      --surface-alt: #f4ece0;
+      --ink: #211913;
+      --muted: #6b5b4e;
+      --gold: #a67824;
+      --gold-dark: #7c5613;
+      --gold-light: #e5c47c;
+      --gold-soft: #f8eed8;
+      --border: #e7dac5;
+      --success: #1b6b43;
+      --danger: #a62b2b;
+      --star: #d4961a;
+      --radius: 16px;
+      --shadow: 0 12px 32px rgba(33, 25, 19, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    .locked-app {
+      filter: blur(5px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 253, 249, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-name {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      background: linear-gradient(90deg, #7c5613, #b9892d, #7c5613);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .brand-sub {
+      font-size: 0.76rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 9px 15px;
+      border-radius: 11px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+    }
+
+    .btn:hover {
+      border-color: var(--gold);
+      background: var(--surface-alt);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b38429, #865d16);
+      color: #fff;
+      border-color: #865d16;
+      box-shadow: 0 6px 16px rgba(134, 93, 22, 0.22);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #9c701e, #6f4c10);
+      border-color: #6f4c10;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 9px; }
+
+    .btn-copy {
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: #fff;
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.15s ease;
+    }
+
+    .btn-copy:hover {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .badge {
+      background: var(--gold-soft);
+      color: var(--gold-dark);
+      border: 1px solid #ebd5a7;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1260px;
+      margin: 24px auto 0;
+      padding: 0 22px;
+    }
+
+    .hero-card {
+      background: linear-gradient(125deg, #1f1610 0%, #442f14 55%, #7c581d 100%);
+      color: #fff;
+      border-radius: 22px;
+      padding: 34px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: 0 16px 40px rgba(33, 25, 19, 0.14);
+      border: 1px solid rgba(229, 196, 124, 0.28);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .hero-card h1 {
+      font-size: 1.95rem;
+      line-height: 1.24;
+      margin-bottom: 10px;
+    }
+
+    .hero-card p {
+      color: #f6ecda;
+      font-size: 0.96rem;
+      max-width: 590px;
+    }
+
+    .track-box {
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(247, 222, 176, 0.28);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .track-box label {
+      display: block;
+      font-size: 0.82rem;
+      color: #fae3b5;
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .track-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.97);
+      color: var(--ink);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1260px;
+      margin: 30px auto 40px;
+      padding: 0 22px;
+      display: grid;
+      grid-template-columns: 1fr 395px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chip {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .chip:hover { border-color: var(--gold); }
+
+    .chip.active {
+      background: var(--gold);
+      color: #fff;
+      border-color: var(--gold);
+    }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(33, 25, 19, 0.1);
+    }
+
+    .jewel-photo-wrap {
+      position: relative;
+      height: 220px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #fcf6e8, #f0e1c0);
+      border: 1px solid #ead7ae;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-in;
+    }
+
+    .jewel-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .jewel-photo-wrap:hover img {
+      transform: scale(1.04);
+    }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(30, 22, 16, 0.78);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .jewel-cat {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-dark);
+      font-weight: 700;
+    }
+
+    .jewel-name {
+      font-size: 1.04rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .jewel-meta {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .price-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .price {
+      font-size: 1.14rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .unit-tag {
+      font-size: 0.76rem;
+      color: var(--gold-dark);
+      background: var(--gold-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .qty-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .qty-input {
+      width: 52px;
+      height: 30px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .card-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Cart & Bag */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .cart-item {
+      border-bottom: 1px dashed var(--border);
+      padding: 12px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cart-item:last-child { border-bottom: none; }
+
+    .cart-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .cart-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .delivery-box {
+      background: #fdfaf4;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .delivery-box-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--gold-dark);
+      margin-bottom: 10px;
+    }
+
+    .total-box {
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+    }
+
+    .total-row.grand {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-dark);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 8px;
+      margin-bottom: 0;
+    }
+
+    /* Reviews Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .review-card {
+      background: #fdfaf4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .rating-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #fff4d8;
+      border: 1px solid #ebd092;
+      color: #8a5c08;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .stars {
+      color: var(--star);
+      letter-spacing: 1px;
+    }
+
+    .review-text {
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .reviewer-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* Info Sections */
+    .info-section {
+      max-width: 1260px;
+      margin: 0 auto 26px;
+      padding: 0 22px;
+    }
+
+    .order-card, .log-item {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: #e2f5eb;
+      color: var(--success);
+    }
+
+    .tracking-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #fff;
+      border: 1px solid var(--gold);
+      color: var(--gold-dark);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .id-copy-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    footer {
+      max-width: 1260px;
+      margin: 24px auto 40px;
+      padding: 18px 22px 0;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 10, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 470px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      border: 1px solid var(--border);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .lightbox-modal {
+      width: 100%;
+      max-width: 680px;
+      background: var(--surface);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+      border: 1px solid var(--border);
+      max-height: 92vh;
+      overflow-y: auto;
+    }
+
+    .lightbox-img-box {
+      width: 100%;
+      max-height: 62vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #1a140f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+
+    .lightbox-img-box img {
+      width: 100%;
+      height: auto;
+      max-height: 62vh;
+      object-fit: contain;
+      display: block;
+    }
+
+    .modal h3, .lightbox-modal h3 { margin-bottom: 6px; font-size: 1.2rem; }
+    .modal p { color: var(--muted); font-size: 0.88rem; margin-bottom: 14px; }
+
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.9rem;
+      background: #fff;
+    }
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .qr-card {
+      background: #fdfaf4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .qr-clickable {
+      display: inline-block;
+      padding: 10px;
+      background: #fff;
+      border: 2px solid var(--gold);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .qr-clickable:hover {
+      transform: scale(1.02);
+    }
+
+    .qr-clickable img {
+      display: block;
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .upi-link-box {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      word-break: break-all;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .otp-demo-box {
+      background: #fff8e7;
+      border: 1px dashed var(--gold);
+      color: var(--gold-dark);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .msg-error { color: var(--danger); font-size: 0.82rem; font-weight: 600; margin-top: 4px; }
+    .msg-ok { color: var(--success); font-size: 0.85rem; font-weight: 700; margin-top: 6px; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.22);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.2s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 960px) {
+      .hero-card { grid-template-columns: 1fr; }
+      .container { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="appShell">
+    <header>
+      <div class="nav-wrap">
+        <div class="brand">
+          <span class="brand-name">OP JEWELLERS</span>
+          <span class="brand-sub">Per-Unit Jewellery (₹300–₹500) • 30% GST • ₹100–₹200 Shipping • QR & UPI</span>
+        </div>
+        <div class="nav-actions">
+          <a href="#ordersSection" class="btn btn-sm">My Orders <span class="badge" id="headerOrderCount">0</span></a>
+          <a href="#bagSection" class="btn btn-gold btn-sm">Bag <span class="badge" id="headerBagCount">0</span></a>
+          <a href="#reviewsSection" class="btn btn-sm">Reviews</a>
+          <a href="#activityLogsSection" class="btn btn-sm">Login & Order Logs</a>
+          <div id="authHeaderBox"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-card">
+        <div>
+          <span class="hero-kicker">OP Jewellers • Step 1 Login → Step 2 My Orders → Step 3 Add to Cart → Step 4 Bag → Step 5 Final Payment</span>
+          <h1>Prati Nag (Per Unit) Jewellery — Sabhi Designs ₹300 Se ₹500 Ke Beech</h1>
+          <p>
+            Pehle mobile OTP aur naam se login karein, apne orders dekhein, phir jewellery add to cart karke Bag mein jayein aur final QR/UPI payment checkout poora karein. Har order ki apni unique Tracking ID milti hai jise aap ek click mein copy karke track kar sakte hain.
+          </p>
+        </div>
+        <div class="track-box">
+          <label for="trackInput">Apni Unique Tracking ID Se Order Track Karein</label>
+          <div class="track-row">
+            <input id="trackInput" type="text" placeholder="Tracking ID paste/enter karein..." />
+            <button class="btn btn-gold" onclick="trackOrder()">Track</button>
+          </div>
+          <div id="trackResult" style="margin-top:10px; font-size:0.84rem; color:#fff5df;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 2: My Orders Section (Only Visible to Logged-In User's Own Mobile) -->
+    <section class="info-section" id="ordersSection">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">My Orders (Aapke Kitne Orders Hue Hain)</h2>
+          <span class="badge" id="activeUserLabel">Not Logged In</span>
+        </div>
+        <div id="orderHistoryList">
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Login karne ke baad sirf aapke is number se kiye gaye orders yahan dikhenge.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 3 & 4: Catalogue (Add to Cart) + Bag & Delivery -->
+    <main class="container">
+      <div>
+        <div class="section-head">
+          <h2 class="section-title">OP Jewellers Collection — photo1.jpg to photo9.jpg</h2>
+          <div class="filters" id="categoryFilters"></div>
+        </div>
+        <div class="grid" id="productGrid"></div>
+      </div>
+
+      <aside id="bagSection">
+        <div class="panel">
+          <div class="section-head" style="margin-bottom:10px;">
+            <h2 class="section-title">Aapka Bag</h2>
+            <span class="badge" id="cartCountBadge">0 Units</span>
+          </div>
+
+          <div id="cartItems"></div>
+
+          <!-- Delivery Details Form -->
+          <div class="delivery-box">
+            <div class="delivery-box-title">Delivery Details (Bag Checkout)</div>
+            <div class="field">
+              <label for="deliveryContact">Delivery Contact Number (10 Digits)</label>
+              <input
+                id="deliveryContact"
+                type="tel"
+                maxlength="10"
+                placeholder="Jahan delivery leni hai wahan ka contact number"
+                oninput="saveDeliveryDraft()"
+              />
+              <div id="deliveryContactErr" class="msg-error"></div>
+            </div>
+
+            <div class="field">
+              <label for="deliveryAddress">Delivery Address (Poora Pata)</label>
+              <textarea
+                id="deliveryAddress"
+                placeholder="House/Flat No., Street, Landmark, City, State, Pincode likhein..."
+                oninput="saveDeliveryDraft()"
+              ></textarea>
+              <div id="deliveryAddressErr" class="msg-error"></div>
+            </div>
+          </div>
+
+          <div class="total-box">
+            <div class="total-row">
+              <span>Total Units (Nag)</span>
+              <strong id="totalUnits">0</strong>
+            </div>
+            <div class="total-row">
+              <span>Items Subtotal</span>
+              <strong id="subtotalAmount">₹0</strong>
+            </div>
+            <div class="total-row">
+              <span>GST (30% Auto-Calculated)</span>
+              <strong id="gstAmount">₹0</strong>
+            </div>
+            <div class="total-row">
+              <span>Shipping Charge (₹100–₹200)</span>
+              <strong id="shippingAmount">₹0</strong>
+            </div>
+            <div class="total-row grand">
+              <span>Final Payment Total</span>
+              <span id="grandTotal">₹0</span>
+            </div>
+          </div>
+
+          <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="openFinalPaymentCheckout()">
+            Final Payment Checkout
+          </button>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Customer Reviews Section (4 to 4.5 Star Ratings) -->
+    <section class="info-section" id="reviewsSection">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">OP Jewellers — Customer Reviews</h2>
+          <span class="badge">Avg. 4.3 ★ (4.0 – 4.5 Stars)</span>
+        </div>
+        <div class="reviews-grid" id="reviewsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Store Login & Activity Logs Section -->
+    <section class="info-section" id="activityLogsSection">
+      <div class="panel">
+        <div class="section-head">
+          <h2 class="section-title">Store Login & Order Details Log</h2>
+          <span class="badge">Live Audit Trail</span>
+        </div>
+        <p style="color:var(--muted); font-size:0.86rem; margin-bottom:12px;">
+          Yahan record aata hai ki <strong>kis mobile number aur naam se kab login hua</strong> aur <strong>kaunsa order/tracking ID aur delivery details generate hue</strong>.
+        </p>
+        <div id="activityLogList"></div>
+      </div>
+    </section>
+
+    <footer>
+      <span><strong>OP JEWELLERS</strong> • Per-Unit Jewellery Store</span>
+      <span>30% GST • ₹100–₹200 Shipping • Instant QR Download & UPI</span>
+    </footer>
+  </div>
+
+  <!-- Photo Lightbox Modal (Tap / Click Photo to View Large) -->
+  <div class="modal-backdrop" id="lightboxModal" onclick="closeLightboxOnBackdrop(event)">
+    <div class="lightbox-modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-bottom:10px;">
+        <div>
+          <div class="jewel-cat" id="lbCategory"></div>
+          <h3 id="lbTitle" style="margin:0;"></h3>
+        </div>
+        <button class="btn btn-sm" onclick="closeLightbox()">✕ Close</button>
+      </div>
+
+      <div class="lightbox-img-box">
+        <img id="lbImage" src="" alt="" />
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+        <div>
+          <span class="price" id="lbPrice"></span>
+          <span class="unit-tag" style="margin-left:6px;">Per Unit / Nag</span>
+          <div class="jewel-meta" id="lbMeta"></div>
+        </div>
+
+        <div class="card-footer-row">
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="stepLightboxQty(-1)">-</button>
+            <input id="lbQtyInput" class="qty-input" type="number" min="1" value="1" />
+            <button class="qty-btn" onclick="stepLightboxQty(1)">+</button>
+          </div>
+          <button class="btn btn-gold btn-sm" onclick="addFromLightbox()">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 5: Final Payment Checkout Modal -->
+  <div class="modal-backdrop" id="paymentModal">
+    <div class="modal">
+      <h3>OP Jewellers — Final Payment Checkout</h3>
+      <p>
+        QR code ya <strong>Download QR & Open UPI App</strong> par click karte hi QR download hoga aur UPI app khul jayegi.
+      </p>
+
+      <div class="qr-card">
+        <div style="font-size:0.86rem; color:var(--muted); margin-bottom:8px;">
+          Final Payment Amount: <strong id="qrPayableAmount" style="color:var(--gold-dark); font-size:1.15rem;">₹0</strong>
+        </div>
+
+        <div class="qr-clickable" title="Click to Download QR & Open UPI App" onclick="triggerQrDownloadAndUpiApp()">
+          <img id="upiQrImg" src="op-jewellers-upi-qr.jpg" alt="OP Jewellers UPI QR Code" />
+        </div>
+
+        <div style="margin-top:12px;">
+          <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="triggerQrDownloadAndUpiApp()">
+            Download QR & Open UPI App
+          </button>
+        </div>
+
+        <div id="qrActionStatus" class="msg-ok" style="display:none;"></div>
+        <div id="upiIntentText" class="upi-link-box"></div>
+      </div>
+
+      <div style="font-size:0.82rem; color:var(--muted); margin-bottom:14px;">
+        <strong>Deliver To:</strong> <span id="qrDeliverSummary"></span>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-sm" onclick="closePaymentModal()">Back to Bag</button>
+        <button class="btn btn-success btn-sm" onclick="confirmPaymentAndCreateOrder()">
+          Final Payment Done — Get Tracking ID
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 1: Mandatory Mobile OTP & Name Login Modal -->
+  <div class="modal-backdrop" id="loginModal">
+    <div class="modal">
+      <h3>OP Jewellers — Pehle Login Karein</h3>
+      <p>Har login request par naya OTP bheja jata hai. OTP verify karke apna naam daalein aur login karein.</p>
+
+      <div class="field">
+        <label for="loginMobile">Mobile Number (10 Digits)</label>
+        <div style="display:flex; gap:8px;">
+          <input id="loginMobile" type="tel" maxlength="10" placeholder="9876543210" />
+          <button class="btn btn-gold btn-sm" onclick="sendUniqueOTP()">Send New OTP</button>
+        </div>
+        <div id="mobileErr" class="msg-error"></div>
+      </div>
+
+      <div id="otpDemoBox" class="otp-demo-box" style="display:none;"></div>
+
+      <div class="field" id="otpStep" style="display:none;">
+        <label for="otpInput">Enter Received OTP</label>
+        <div style="display:flex; gap:8px;">
+          <input id="otpInput" type="text" maxlength="6" placeholder="6-digit OTP" />
+          <button class="btn btn-sm" onclick="verifyOTP()">Verify OTP</button>
+        </div>
+        <div id="otpStatus" class="msg-error"></div>
+      </div>
+
+      <div class="field" id="nameStep" style="display:none;">
+        <label for="customerNameInput">Your Full Name (Required to Complete Login)</label>
+        <input id="customerNameInput" type="text" placeholder="Apna poora naam likhein" />
+        <div id="nameErr" class="msg-error"></div>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:18px;">
+        <button id="completeLoginBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="completeLogin()">
+          Login & View My Orders
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const UPI_CONFIG = {
+      upiId: "9785035679@ybl",
+      merchantName: "OP JEWELLERS",
+      qrImageFile: "op-jewellers-upi-qr.jpg"
+    };
+
+    const REVIEWS = [
+      {
+        name: "Pooja Verma",
+        city: "Jaipur",
+        rating: 4.5,
+        item: "Ruby Chandbali Gold Haar",
+        comment: "Design photo se bhi zyada sundar laga aur price ke hisab se finishing bahut achhi hai. Tracking ID se order aasani se track ho gaya."
+      },
+      {
+        name: "Neha Gupta",
+        city: "Kota",
+        rating: 4.4,
+        item: "Royal Layered Bridal Haar & Choker",
+        comment: "Shaadi function ke liye 2 units liye the. Photo tap karke zoom karne se har detail saaf dikh gayi."
+      },
+      {
+        name: "Ritu Agarwal",
+        city: "Udaipur",
+        rating: 4.2,
+        item: "Beaded Chain Ruby Pendant Haar",
+        comment: "Packaging safe thi aur per-unit quantity add karna bahut aasaan hai. QR click karte hi UPI app khul gayi."
+      },
+      {
+        name: "Kavita Joshi",
+        city: "Indore",
+        rating: 4.0,
+        item: "Kundan Polki Choker & Square Pendant",
+        comment: "Budget mein badhiya look milta hai. Order history mein purane orders dekhna kaafi convenient hai."
+      }
+    ];
+
+    const PRODUCTS = [
+      {
+        id: "JWL-201",
+        name: "Ruby Chandbali Gold Haar",
+        category: "Long Haar",
+        purity: "Classic Finish",
+        weight: "1 unit / nag",
+        price: 349,
+        image: "photo1.jpg",
+        fallbackIcon: "📿"
+      },
+      {
+        id: "JWL-202",
+        name: "Royal Layered Bridal Haar & Choker",
+        category: "Bridal Sets",
+        purity: "Festive Finish",
+        weight: "1 unit / nag",
+        price: 499,
+        image: "photo2.jpg",
+        fallbackIcon: "👑"
+      },
+      {
+        id: "JWL-203",
+        name: "Oval Ruby Floral Gold Haar",
+        category: "Long Haar",
+        purity: "Classic Finish",
+        weight: "1 unit / nag",
+        price: 320,
+        image: "photo3.jpg",
+        fallbackIcon: "✨"
+      },
+      {
+        id: "JWL-204",
+        name: "Beaded Chain Ruby Pendant Haar",
+        category: "Long Haar",
+        purity: "Classic Finish",
+        weight: "1 unit / nag",
+        price: 360,
+        image: "photo4.jpg",
+        fallbackIcon: "✨"
+      },
+      {
+        id: "JWL-205",
+        name: "Heritage Round Jhumki Haar",
+        category: "Long Haar",
+        purity: "Temple Finish",
+        weight: "1 unit / nag",
+        price: 399,
+        image: "photo5.jpg",
+        fallbackIcon: "🟡"
+      },
+      {
+        id: "JWL-206",
+        name: "Double Bead Ruby Blossom Haar",
+        category: "Long Haar",
+        purity: "Classic Finish",
+        weight: "1 unit / nag",
+        price: 350,
+        image: "photo6.jpg",
+        fallbackIcon: "📿"
+      },
+      {
+        id: "JWL-207",
+        name: "Carved Gold Bead Medallion Haar",
+        category: "Long Haar",
+        purity: "Temple Finish",
+        weight: "1 unit / nag",
+        price: 380,
+        image: "photo7.jpg",
+        fallbackIcon: "🟡"
+      },
+      {
+        id: "JWL-208",
+        name: "Grand Temple Bridal Set & Bangles",
+        category: "Bridal Sets",
+        purity: "Bridal Finish",
+        weight: "1 unit / nag",
+        price: 485,
+        image: "photo8.jpg",
+        fallbackIcon: "👑"
+      },
+      {
+        id: "JWL-209",
+        name: "Kundan Polki Choker & Square Pendant",
+        category: "Chokers",
+        purity: "Polki Finish",
+        weight: "1 unit / nag",
+        price: 449,
+        image: "photo9.jpg",
+        fallbackIcon: "💎"
+      }
+    ];
+
+    const STORAGE_KEYS = {
+      SESSION: "op_jewellers_session_v4",
+      CART: "op_jewellers_cart_v4",
+      ORDERS: "op_jewellers_orders_v4",
+      LOGS: "op_jewellers_logs_v4",
+      USED_OTPS: "op_jewellers_used_otps_v4",
+      DELIVERY_DRAFT: "op_jewellers_delivery_draft_v4"
+    };
+
+    function calculateShipping(subtotal) {
+      if (subtotal <= 0) return 0;
+      if (subtotal < 600) return 100;
+      if (subtotal < 1200) return 150;
+      return 200;
+    }
+
+    function calculateBilling(cart) {
+      const totalUnits = cart.reduce((sum, i) => sum + i.qty, 0);
+      const subtotal = cart.reduce((sum, i) => sum + i.qty * i.price, 0);
+      const gst = Math.round(subtotal * 0.30);
+      const shipping = calculateShipping(subtotal);
+      const grandTotal = subtotal + gst + shipping;
+      return { totalUnits, subtotal, gst, shipping, grandTotal };
+    }
+
+    let selectedCategory = "All";
+    let pendingOtp = null;
+    let otpVerified = false;
+    let activeUpiUri = "";
+    let activeLightboxProductId = null;
+
+    function getSession() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.SESSION) || "null");
+    }
+
+    function getCart() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.CART) || "[]");
+    }
+
+    function saveCart(cart) {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      renderCart();
+    }
+
+    function getOrders() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS) || "[]");
+    }
+
+    function saveOrders(orders) {
+      localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(orders));
+    }
+
+    function getLogs() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.LOGS) || "[]");
+    }
+
+    function addLog(entry) {
+      const logs = getLogs();
+      logs.unshift({ ...entry, time: new Date().toLocaleString("en-IN") });
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(logs));
+      renderLogs();
+    }
+
+    function getUsedOtps() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEYS.USED_OTPS) || "[]");
+    }
+
+    function recordUsedOtp(otp) {
+      const used = getUsedOtps();
+      used.push(otp);
+      localStorage.setItem(STORAGE_KEYS.USED_OTPS, JSON.stringify(used.slice(-100)));
+    }
+
+    function saveDeliveryDraft() {
+      const contact = document.getElementById("deliveryContact").value;
+      const address = document.getElementById("deliveryAddress").value;
+      localStorage.setItem(STORAGE_KEYS.DELIVERY_DRAFT, JSON.stringify({ contact, address }));
+    }
+
+    function loadDeliveryDraft() {
+      const draft = JSON.parse(localStorage.getItem(STORAGE_KEYS.DELIVERY_DRAFT) || "null");
+      if (draft) {
+        document.getElementById("deliveryContact").value = draft.contact || "";
+        document.getElementById("deliveryAddress").value = draft.address || "";
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function formatINR(num) {
+      return "₹" + Number(num).toLocaleString("en-IN");
+    }
+
+    function copyTrackingId(id) {
+      if (!id) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(id).then(() => {
+          showToast(`Tracking ID ${id} copy ho gayi!`);
+        }).catch(() => fallbackCopyText(id));
+      } else {
+        fallbackCopyText(id);
+      }
+    }
+
+    function fallbackCopyText(text) {
+      const temp = document.createElement("input");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showToast(`Tracking ID ${text} copy ho gayi!`);
+    }
+
+    function generateTrackingId() {
+      const digits = "0123456789";
+      const letters = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+      const existing = new Set(getOrders().map(o => o.trackingId.toUpperCase()));
+      let id = "";
+      do {
+        let p1 = "";
+        for (let i = 0; i < 6; i++) p1 += digits[Math.floor(Math.random() * digits.length)];
+        let p2 = "";
+        for (let i = 0; i < 2; i++) p2 += letters[Math.floor(Math.random() * letters.length)];
+        let p3 = "";
+        for (let i = 0; i < 3; i++) p3 += digits[Math.floor(Math.random() * digits.length)];
+        id = `B${p1}${p2}${p3}`;
+      } while (existing.has(id));
+      return id;
+    }
+
+    function enforceLoginGate() {
+      const session = getSession();
+      const shell = document.getElementById("appShell");
+      if (!session) {
+        shell.classList.add("locked-app");
+        openLoginModal();
+      } else {
+        shell.classList.remove("locked-app");
+        document.getElementById("loginModal").classList.remove("open");
+      }
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById("reviewsGrid");
+      grid.innerHTML = REVIEWS.map(r => {
+        const fullStars = Math.floor(r.rating);
+        const halfStar = (r.rating % 1) >= 0.5 ? "½" : "";
+        const starIcons = "★".repeat(fullStars) + halfStar;
+        return `
+          <div class="review-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                <span class="rating-pill">${r.rating.toFixed(1)} ★</span>
+                <span class="stars" aria-label="${r.rating} out of 5 stars">${starIcons}</span>
+              </div>
+              <p class="review-text">“${r.comment}”</p>
+            </div>
+            <div class="reviewer-meta">
+              ${r.name} • ${r.city}<br>
+              <span style="color:var(--gold-dark); font-weight:600;">Bought: ${r.item}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openPhotoLightbox(productId) {
+      if (!getSession()) return enforceLoginGate();
+      const p = PRODUCTS.find(item => item.id === productId);
+      if (!p) return;
+      activeLightboxProductId = p.id;
+      document.getElementById("lbCategory").textContent = `${p.category} • ${p.purity}`;
+      document.getElementById("lbTitle").textContent = p.name;
+      document.getElementById("lbImage").src = p.image;
+      document.getElementById("lbImage").alt = p.name;
+      document.getElementById("lbPrice").textContent = formatINR(p.price);
+      document.getElementById("lbMeta").textContent = `${p.weight} • ID: ${p.id} (${p.image})`;
+      document.getElementById("lbQtyInput").value = 1;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+      activeLightboxProductId = null;
+    }
+
+    function closeLightboxOnBackdrop(e) {
+      if (e.target.id === "lightboxModal") {
+        closeLightbox();
+      }
+    }
+
+    function stepLightboxQty(delta) {
+      const input = document.getElementById("lbQtyInput");
+      input.value = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+    }
+
+    function addFromLightbox() {
+      if (!getSession()) return enforceLoginGate();
+      if (!activeLightboxProductId) return;
+      const product = PRODUCTS.find(p => p.id === activeLightboxProductId);
+      const qtyToAdd = Math.max(1, parseInt(document.getElementById("lbQtyInput").value, 10) || 1);
+      addToCartAndGoToBag(product, qtyToAdd);
+      closeLightbox();
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLightbox();
+    });
+
+    function renderFilters() {
+      const cats = ["All", ...new Set(PRODUCTS.map(p => p.category))];
+      const wrap = document.getElementById("categoryFilters");
+      wrap.innerHTML = cats.map(c => `
+        <button class="chip ${selectedCategory === c ? "active" : ""}" onclick="selectCat('${c}')">${c}</button>
+      `).join("");
+    }
+
+    function selectCat(cat) {
+      selectedCategory = cat;
+      renderFilters();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const list = selectedCategory === "All"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === selectedCategory);
+
+      const grid = document.getElementById("productGrid");
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div>
+            <div class="jewel-photo-wrap" onclick="openPhotoLightbox('${p.id}')" title="Photo bade size mein dekhne ke liye tap/click karein">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div style="display:none; width:100%; height:100%; align-items:center; justify-content:center; font-size:3rem;">
+                ${p.fallbackIcon}
+              </div>
+              <span class="zoom-hint">🔍 Tap to View</span>
+            </div>
+            <div class="jewel-cat" style="margin-top:12px;">${p.category} • ${p.purity}</div>
+            <div class="jewel-name">${p.name}</div>
+            <div class="jewel-meta">${p.weight} • ID: ${p.id} (${p.image})</div>
+            <div class="price-line">
+              <span class="price">${formatINR(p.price)}</span>
+              <span class="unit-tag">Per Unit / Nag</span>
+            </div>
+          </div>
+
+          <div class="card-footer-row">
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="stepCardQty('${p.id}', -1)">-</button>
+              <input id="card-qty-${p.id}" class="qty-input" type="number" min="1" value="1" />
+              <button class="qty-btn" onclick="stepCardQty('${p.id}', 1)">+</button>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="addProductToCart('${p.id}')">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function stepCardQty(productId, delta) {
+      const input = document.getElementById(`card-qty-${productId}`);
+      const next = Math.max(1, (parseInt(input.value, 10) || 1) + delta);
+      input.value = next;
+    }
+
+    function addToCartAndGoToBag(product, qtyToAdd) {
+      const cart = getCart();
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) {
+        existing.qty += qtyToAdd;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image: product.image,
+          qty: qtyToAdd
+        });
+      }
+      saveCart(cart);
+      showToast(`${qtyToAdd} unit(s) of "${product.name}" cart mein add ho gayi. Bag khul raha hai...`);
+      document.getElementById("bagSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function addProductToCart(productId) {
+      if (!getSession()) return enforceLoginGate();
+      const product = PRODUCTS.find(p => p.id === productId);
+      const qtyInput = document.getElementById(`card-qty-${productId}`);
+      const qtyToAdd = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+      qtyInput.value = 1;
+      addToCartAndGoToBag(product, qtyToAdd);
+    }
+
+    function updateCartItemQty(productId, newQty) {
+      if (!getSession()) return enforceLoginGate();
+      const qty = parseInt(newQty, 10);
+      let cart = getCart();
+      if (!qty || qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      } else {
+        const item = cart.find(i => i.id === productId);
+        if (item) item.qty = qty;
+      }
+      saveCart(cart);
+    }
+
+    function renderCart() {
+      const cart = getCart();
+      const box = document.getElementById("cartItems");
+      const { totalUnits, subtotal, gst, shipping, grandTotal } = calculateBilling(cart);
+
+      document.getElementById("cartCountBadge").textContent = `${totalUnits} Units`;
+      document.getElementById("headerBagCount").textContent = totalUnits;
+      document.getElementById("totalUnits").textContent = totalUnits;
+      document.getElementById("subtotalAmount").textContent = formatINR(subtotal);
+      document.getElementById("gstAmount").textContent = formatINR(gst);
+      document.getElementById("shippingAmount").textContent = formatINR(shipping);
+      document.getElementById("grandTotal").textContent = formatINR(grandTotal);
+
+      if (cart.length === 0) {
+        box.innerHTML = `<p style="color:var(--muted); font-size:0.88rem; padding:12px 0;">Aapka bag khali hai. Pehle kisi jewellery par Add to Cart karein.</p>`;
+        return;
+      }
+
+      box.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <div class="cart-top">
+            <span>${item.name}</span>
+            <span>${formatINR(item.price * item.qty)}</span>
+          </div>
+          <div class="cart-bottom">
+            <span>${formatINR(item.price)} / unit</span>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateCartItemQty('${item.id}', ${item.qty - 1})">-</button>
+              <input class="qty-input" type="number" min="1" value="${item.qty}" onchange="updateCartItemQty('${item.id}', this.value)" />
+              <button class="qty-btn" onclick="updateCartItemQty('${item.id}', ${item.qty + 1})">+</button>
+              <button class="btn btn-sm" onclick="updateCartItemQty('${item.id}', 0)">✕</button>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function validateDeliveryDetails() {
+      const contact = document.getElementById("deliveryContact").value.trim();
+      const address = document.getElementById("deliveryAddress").value.trim();
+      const contactErr = document.getElementById("deliveryContactErr");
+      const addressErr = document.getElementById("deliveryAddressErr");
+
+      let valid = true;
+      if (!/^[6-9]\d{9}$/.test(contact)) {
+        contactErr.textContent = "Delivery ke liye valid 10-digit contact number daalein.";
+        valid = false;
+      } else {
+        contactErr.textContent = "";
+      }
+
+      if (address.length < 10) {
+        addressErr.textContent = "Kripya poora delivery address (kam se kam 10 characters) likhein.";
+        valid = false;
+      } else {
+        addressErr.textContent = "";
+      }
+
+      return valid ? { contact, address } : null;
+    }
+
+    function openFinalPaymentCheckout() {
+      if (!getSession()) return enforceLoginGate();
+
+      const cart = getCart();
+      if (cart.length === 0) {
+        showToast("Pehle bag mein kam se kam 1 jewellery unit Add to Cart karein.");
+        return;
+      }
+
+      const delivery = validateDeliveryDetails();
+      if (!delivery) {
+        showToast("Kripya delivery contact number aur poora address bharein.");
+        return;
+      }
+
+      const session = getSession();
+      const { grandTotal } = calculateBilling(cart);
+      const txnRef = "OPJWL" + Date.now().toString().slice(-6);
+      activeUpiUri = `upi://pay?pa=${encodeURIComponent(UPI_CONFIG.upiId)}&pn=${encodeURIComponent(UPI_CONFIG.merchantName)}&am=${grandTotal}&cu=INR&tr=${encodeURIComponent(txnRef)}&tn=${encodeURIComponent("OP Jewellers Order " + txnRef)}`;
+
+      document.getElementById("upiQrImg").src = UPI_CONFIG.qrImageFile;
+      document.getElementById("qrPayableAmount").textContent = formatINR(grandTotal);
+      document.getElementById("qrDeliverSummary").textContent = `${session.name} • +91-${delivery.contact} • ${delivery.address}`;
+      document.getElementById("upiIntentText").textContent = activeUpiUri;
+      document.getElementById("qrActionStatus").style.display = "none";
+
+      document.getElementById("paymentModal").classList.add("open");
+    }
+
+    function closePaymentModal() {
+      document.getElementById("paymentModal").classList.remove("open");
+    }
+
+    function triggerQrDownloadAndUpiApp() {
+      const downloadLink = document.createElement("a");
+      downloadLink.download = UPI_CONFIG.qrImageFile;
+      downloadLink.href = UPI_CONFIG.qrImageFile;
+      document.body.appendChild(downloadLink);
+      downloadLink.click();
+      document.body.removeChild(downloadLink);
+
+      const statusEl = document.getElementById("qrActionStatus");
+      statusEl.style.display = "block";
+      statusEl.textContent = `QR (${UPI_CONFIG.qrImageFile}) download ho raha hai aur UPI app open ki ja rahi hai...`;
+
+      showToast("QR image download & opening UPI app...");
+
+      if (activeUpiUri) {
+        window.location.href = activeUpiUri;
+      }
+    }
+
+    function confirmPaymentAndCreateOrder() {
+      const cart = getCart();
+      const delivery = validateDeliveryDetails();
+      const session = getSession();
+      if (!cart.length || !delivery || !session) return;
+
+      const { subtotal, gst, shipping, grandTotal } = calculateBilling(cart);
+      const trackingId = generateTrackingId();
+
+      const newOrder = {
+        trackingId,
+        mobile: session.mobile,
+        customerName: session.name,
+        deliveryContact: delivery.contact,
+        deliveryAddress: delivery.address,
+        createdAt: new Date().toLocaleString("en-IN"),
+        status: "Paid via QR/UPI — Insured Packaging Started",
+        items: cart.map(i => ({ ...i })),
+        subtotal,
+        gst,
+        shipping,
+        total: grandTotal
+      };
+
+      const orders = getOrders();
+      orders.unshift(newOrder);
+      saveOrders(orders);
+
+      addLog({
+        type: "ORDER",
+        mobile: session.mobile,
+        customerName: session.name,
+        detail: `QR Paid Order ${trackingId} (${formatINR(grandTotal)}) | Delivery No: +91-${delivery.contact} | Address: ${delivery.address}`
+      });
+
+      saveCart([]);
+      closePaymentModal();
+      document.getElementById("trackInput").value = trackingId;
+      trackOrder();
+      renderOrderHistory();
+      showToast(`Order Confirmed! Tracking ID: ${trackingId}`);
+      document.getElementById("ordersSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function openLoginModal() {
+      otpVerified = false;
+      pendingOtp = null;
+      document.getElementById("loginMobile").value = "";
+      document.getElementById("otpInput").value = "";
+      document.getElementById("customerNameInput").value = "";
+      document.getElementById("mobileErr").textContent = "";
+      document.getElementById("otpStatus").textContent = "";
+      document.getElementById("nameErr").textContent = "";
+      document.getElementById("otpDemoBox").style.display = "none";
+      document.getElementById("otpStep").style.display = "none";
+      document.getElementById("nameStep").style.display = "none";
+      document.getElementById("completeLoginBtn").style.display = "none";
+      document.getElementById("loginModal").classList.add("open");
+    }
+
+    // Generates a brand-new 6-digit OTP every time, never repeating any previously issued OTP
+    function sendUniqueOTP() {
+      const mobile = document.getElementById("loginMobile").value.trim();
+      const errEl = document.getElementById("mobileErr");
+      if (!/^[6-9]\d{9}$/.test(mobile)) {
+        errEl.textContent = "Kripya valid 10-digit Indian mobile number daalein.";
+        return;
+      }
+      errEl.textContent = "";
+
+      const usedSet = new Set(getUsedOtps());
+      if (pendingOtp) usedSet.add(pendingOtp);
+
+      let freshOtp = "";
+      let guard = 0;
+      do {
+        freshOtp = String(Math.floor(100000 + Math.random() * 900000));
+        guard++;
+      } while (usedSet.has(freshOtp) && guard < 200);
+
+      pendingOtp = freshOtp;
+      otpVerified = false;
+      recordUsedOtp(freshOtp);
+      document.getElementById("otpInput").value = "";
+
+      const demoBox = document.getElementById("otpDemoBox");
+      demoBox.style.display = "block";
+      demoBox.innerHTML = `<strong>Naya Alag OTP (${mobile}):</strong> <span class="tracking-code">${freshOtp}</span><br><small>Har login / naye OTP request par alag OTP generate hota hai.</small>`;
+
+      document.getElementById("otpStep").style.display = "block";
+      document.getElementById("nameStep").style.display = "none";
+      document.getElementById("completeLoginBtn").style.display = "none";
+      document.getElementById("otpStatus").className = "msg-ok";
+      document.getElementById("otpStatus").textContent = "Naya unique OTP bhej diya gaya hai.";
+    }
+
+    function verifyOTP() {
+      const entered = document.getElementById("otpInput").value.trim();
+      const statusEl = document.getElementById("otpStatus");
+      if (!pendingOtp || entered !== pendingOtp) {
+        statusEl.className = "msg-error";
+        statusEl.textContent = "OTP galat hai. Sahi naya 6-digit OTP daalein.";
+        return;
+      }
+      otpVerified = true;
+      statusEl.className = "msg-ok";
+      statusEl.textContent = "OTP verify ho gaya! Ab apna naam daalein.";
+      document.getElementById("nameStep").style.display = "block";
+      document.getElementById("completeLoginBtn").style.display = "inline-flex";
+    }
+
+    function completeLogin() {
+      if (!otpVerified) {
+        document.getElementById("otpStatus").className = "msg-error";
+        document.getElementById("otpStatus").textContent = "Pehle OTP verify karein.";
+        return;
+      }
+      const mobile = document.getElementById("loginMobile").value.trim();
+      const name = document.getElementById("customerNameInput").value.trim();
+      if (name.length < 2) {
+        document.getElementById("nameErr").textContent = "Login ke liye apna naam likhna zaroori hai.";
+        return;
+      }
+
+      const issuedOtp = pendingOtp;
+      pendingOtp = null;
+      otpVerified = false;
+
+      const session = {
+        mobile,
+        name,
+        loggedInAt: new Date().toLocaleString("en-IN")
+      };
+      localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+
+      const contactInput = document.getElementById("deliveryContact");
+      if (!contactInput.value.trim()) {
+        contactInput.value = mobile;
+        saveDeliveryDraft();
+      }
+
+      addLog({
+        type: "LOGIN",
+        mobile,
+        customerName: name,
+        detail: `Login verified with unique OTP (${issuedOtp}) by ${name} (+91-${mobile})`
+      });
+
+      enforceLoginGate();
+      renderAuthUI();
+      renderOrderHistory();
+      document.getElementById("trackResult").innerHTML = "";
+      showToast(`Swagat hai, ${name}! Aap login ho chuke hain — apne orders dekhein.`);
+      document.getElementById("ordersSection").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function logoutUser() {
+      const session = getSession();
+      if (session) {
+        addLog({
+          type: "LOGOUT",
+          mobile: session.mobile,
+          customerName: session.name,
+          detail: `Logged out (${session.name} / +91-${session.mobile})`
+        });
+      }
+      localStorage.removeItem(STORAGE_KEYS.SESSION);
+      document.getElementById("trackInput").value = "";
+      document.getElementById("trackResult").innerHTML = "";
+      renderAuthUI();
+      renderOrderHistory();
+      enforceLoginGate();
+      showToast("Aap logout ho gaye hain.");
+    }
+
+    function renderAuthUI() {
+      const session = getSession();
+      const box = document.getElementById("authHeaderBox");
+      if (session) {
+        box.innerHTML = `
+          <span class="badge">${session.name} • ${session.mobile}</span>
+          <button class="btn btn-sm" onclick="logoutUser()">Logout</button>
+        `;
+      } else {
+        box.innerHTML = `
+          <button class="btn btn-gold btn-sm" onclick="openLoginModal()">Login</button>
+        `;
+      }
+    }
+
+    function renderOrderHistory() {
+      const session = getSession();
+      const label = document.getElementById("activeUserLabel");
+      const listEl = document.getElementById("orderHistoryList");
+      const headerCountEl = document.getElementById("headerOrderCount");
+
+      if (!session) {
+        label.textContent = "Not Logged In";
+        headerCountEl.textContent = "0";
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Mobile number se login karne par sirf aapke is number ki order history yahan dikhegi.</p>`;
+        return;
+      }
+
+      const userOrders = getOrders().filter(o => o.mobile === session.mobile);
+      label.textContent = `${session.name} (${session.mobile}) • Total Orders: ${userOrders.length}`;
+      headerCountEl.textContent = userOrders.length;
+
+      if (userOrders.length === 0) {
+        listEl.innerHTML = `<p style="color:var(--muted); font-size:0.9rem;">Is mobile number (${session.mobile}) se abhi koi order nahi hua hai (Total Orders: 0).</p>`;
+        return;
+      }
+
+      listEl.innerHTML = userOrders.map((o, idx) => `
+        <div class="order-card">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+            <div class="id-copy-group">
+              <span class="badge">Order #${userOrders.length - idx}</span>
+              <strong>Tracking ID:</strong>
+              <span class="tracking-code">${o.trackingId}</span>
+              <button type="button" class="btn-copy" onclick="copyTrackingId('${o.trackingId}')" title="Tracking ID copy karein">
+                📋 Copy ID
+              </button>
+              <span style="color:var(--muted); font-size:0.82rem;">(${o.createdAt})</span>
+            </div>
+            <span class="status-pill">${o.status}</span>
+          </div>
+          <div style="font-size:0.88rem; margin-bottom:6px;">
+            ${o.items.map(i => `• <strong>${i.name}</strong> — ${i.qty} unit(s) × ${formatINR(i.price)} = <strong>${formatINR(i.qty * i.price)}</strong>`).join("<br>")}
+          </div>
+          <div style="font-size:0.85rem; color:var(--muted); margin-bottom:6px;">
+            <strong>Delivery Contact:</strong> +91-${o.deliveryContact} • <strong>Delivery Address:</strong> ${o.deliveryAddress}
+          </div>
+          <div style="font-size:0.9rem; font-weight:700; color:var(--gold-dark);">
+            Subtotal: ${formatINR(o.subtotal)} + GST (30%): ${formatINR(o.gst)} + Shipping: ${formatINR(o.shipping)} = Total Paid: ${formatINR(o.total)}
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function trackOrder() {
+      const session = getSession();
+      const resEl = document.getElementById("trackResult");
+      if (!session) {
+        resEl.innerHTML = `<span style="color:#ffd1d1;">Order track karne ke liye pehle login karein.</span>`;
+        enforceLoginGate();
+        return;
+      }
+
+      const query = document.getElementById("trackInput").value.trim().toUpperCase();
+      if (!query) {
+        resEl.textContent = "Kripya apni order Tracking ID daalein.";
+        return;
+      }
+
+      const ownOrders = getOrders().filter(o => o.mobile === session.mobile);
+      const found = ownOrders.find(o => o.trackingId.toUpperCase() === query);
+      if (!found) {
+        resEl.innerHTML = `<span style="color:#ffd1d1;">Aapke account (${session.mobile}) mein Tracking ID <strong>${query}</strong> nahi mili.</span>`;
+        return;
+      }
+
+      resEl.innerHTML = `
+        <div class="id-copy-group" style="margin-bottom:4px;">
+          <strong>ID:</strong> <span class="tracking-code">${found.trackingId}</span>
+          <button type="button" class="btn-copy" onclick="copyTrackingId('${found.trackingId}')">📋 Copy ID</button>
+          <span>• <strong>Status:</strong> ${found.status}</span>
+        </div>
+        <strong>Deliver To:</strong> ${found.customerName} (+91-${found.deliveryContact}) — ${found.deliveryAddress}<br>
+        <strong>Total Paid:</strong> ${formatINR(found.total)} (incl. 30% GST & ${formatINR(found.shipping)} shipping)
+      `;
+    }
+
+    function renderLogs() {
+      const logs = getLogs();
+      const el = document.getElementById("activityLogList");
+      if (!logs.length) {
+        el.innerHTML = `<p style="color:var(--muted); font-size:0.88rem;">Abhi koi log entry nahi hai.</p>`;
+        return;
+      }
+
+      el.innerHTML = logs.map(l => `
+        <div class="log-item">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;">
+            <span>
+              <span class="badge">${l.type}</span>
+              <strong>${l.customerName}</strong> — <span style="font-family:monospace;">+91-${l.mobile}</span>
+            </span>
+            <span style="color:var(--muted); font-size:0.8rem;">${l.time}</span>
+          </div>
+          <div style="font-size:0.88rem; margin-top:6px;">${l.detail}</div>
+        </div>
+      `).join("");
+    }
+
+    loadDeliveryDraft();
+    renderReviews();
+    renderFilters();
+    renderProducts();
+    renderCart();
+    renderAuthUI();
+    renderOrderHistory();
+    renderLogs();
+    enforceLoginGate();
+  </script>
+</body>
+</html>
